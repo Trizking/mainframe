@@ -1,6 +1,6 @@
 // sw.js — lets the web version open with no internet (after one visit).
 // Always tries the internet first so updates arrive; falls back to the saved copy.
-const CACHE = 'mainframe-v11';
+const CACHE = 'mainframe-v12';
 
 // On install, save the game page plus every file it links to (scripts, styles, icons).
 async function saveGameFiles() {
