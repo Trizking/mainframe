@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MainFrame: privacy policy and player rules</title>
+<meta name="description" content="What the MainFrame game stores, what it sends online, and how to delete it.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="play/favicon.png">
+<style>
+:root{--bg:#000;--panel:#04110a;--fg:#39ff6a;--dim:#1f9e45;--faint:#0f4d22;--ink:#d9ffe4;--mono:'Cascadia Mono',Consolas,'Courier New',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+a{color:var(--fg)}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+header a{font-family:var(--mono);color:var(--fg);text-decoration:none;font-weight:700}
+h1{font-family:var(--mono);color:var(--fg);font-size:clamp(30px,6vw,44px);line-height:1.1;margin:28px 0 6px}
+h2{font-family:var(--mono);color:var(--fg);font-size:22px;margin:38px 0 8px;scroll-margin-top:16px}
+h3{font-size:17px;color:#fff;margin:20px 0 4px}
+.meta{color:var(--dim);font-family:var(--mono);font-size:14px;margin:0 0 24px}
+.box{background:var(--panel);border:1px solid var(--faint);border-radius:12px;padding:16px 20px;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--faint)}
+th{color:var(--fg);font-family:var(--mono);font-weight:700}
+b{color:#fff}
+li{margin-bottom:6px}
+footer{border-top:1px solid var(--faint);margin-top:40px;padding-top:16px;font-size:14px;color:var(--dim);font-family:var(--mono)}
+</style>
+</head>
+<body><div class="wrap">
+<header><a href="./">&lt; MainFrame</a></header>
+<h1>Privacy policy</h1>
+<p class="meta">Last updated 17 December 2026 · applies to the MainFrame Android and iPhone apps and the web version</p>
+
+<div class="box">
+<p><b>The short version.</b> MainFrame has no ads, no analytics and no tracking, and never asks for your email, phone number, contacts, location or photos. Your game is saved on your own device. Only if you use an online feature (the leaderboard, cloud backup or sharing results with friends) is anything stored on our server. That data is linked to a random player ID, not to your real identity, and you can delete it at any time.</p>
+</div>
+
+<h2>Who we are</h2>
+<p>MainFrame is a small independent game ("we", "us"). It is a parody: the "hacking" is fiction and flavour text, and the in-game <b>BTC is a pretend currency</b>. It is not real cryptocurrency, it can't be bought, sold or withdrawn, and it has no real-world value. Contact details are at the end of this page.</p>
+
+<h2>What stays on your device</h2>
+<p>Your game save, settings and progress are stored in the app's own storage on your phone or browser. We can't see it. If your phone's own backup is on, Android may copy the app's data to your Google account, and an iPhone may include it in your iCloud backup. That is handled by Google or Apple under their own privacy policies.</p>
+<p>Reminders (for example "your Daily Cipher is ready") are scheduled on your phone. No notification server is involved and you can switch them off in Settings.</p>
+
+<h2>What is sent online, and only when</h2>
+<p>Our online features run on <b>Supabase</b> (a database host; our server is in the EU, in Ireland). Nothing below is sent until you use the feature named.</p>
+<table>
+<tr><th>When you…</th><th>We store</th><th>Who can see it</th></tr>
+<tr><td>Join the leaderboard</td><td>A random player ID, the nickname you choose, your score, your number of burns, a friend code, and when your score last changed</td><td>Everyone (that's the leaderboard)</td></tr>
+<tr><td>Play the Daily Contract while on the leaderboard</td><td>Your nickname and best score for that day</td><td>Everyone</td></tr>
+<tr><td>Finish the Daily Cipher while on the leaderboard</td><td>Your nickname and how many guesses you took that day</td><td>Readable by anyone; the game shows it to your friends</td></tr>
+<tr><td>Make a cloud backup</td><td>A copy of your game save, and a one-way fingerprint of your backup code (never the code itself)</td><td>Nobody. Only someone with the code can restore it</td></tr>
+<tr><td>Report a name</td><td>Your player ID, the reported player's ID and name</td><td>Only us</td></tr>
+<tr><td>Hit a crash (crash reports on)</td><td>The error message, where in the game's code it happened, the game version, and "android" or "web". <b>No player ID, name or save</b></td><td>Only us</td></tr>
+</table>
+<p>Leaderboard players also ask the server for the current time, so the in-game clock can't be wound forward. Nothing is stored for that.</p>
+<p>Like any website or app that goes online, your device's internet (IP) address is seen by the server that answers it. We don't store it in our game tables, but our hosts (Supabase for the game, GitHub Pages for this website) may keep it briefly in their own security logs.</p>
+
+<h2>What we don't do</h2>
+<ul>
+<li>No ads, no ad IDs, no analytics, no tracking across apps or websites.</li>
+<li>We never sell your data or share it with anyone, except our hosting providers, who store it for us, or when the law requires it.</li>
+<li>No in-app purchases and no payment details.</li>
+<li>No access to your contacts, camera, microphone, location or files.</li>
+</ul>
+
+<h2>How long we keep it</h2>
+<ul>
+<li>Leaderboard, daily results and reports: until you delete them (see below), or until we shut the online features down.</li>
+<li>Cloud backups: deleted automatically after one year without a new backup.</li>
+<li>Crash reports: deleted automatically after 90 days.</li>
+</ul>
+
+<h2 id="delete">Your choices and deleting your data</h2>
+<ul>
+<li><b>Don't use the online features.</b> The whole game works offline.</li>
+<li><b>Crash reports:</b> Settings → "Send crash reports (anonymous)" → OFF.</li>
+<li><b>Delete everything online:</b> in the game, Settings → Privacy → <b>Delete my online data</b>. This removes your leaderboard entry, daily results, cloud backup, reports you made and your player ID, straight away. Without the app, see <a href="delete-data.html">Delete your data</a>.</li>
+<li><b>Delete your save:</b> Settings → Save slots → reset, or uninstall the app (or clear the site's data in your browser).</li>
+</ul>
+<p>You can also ask us to access, correct or delete your data using the contact details below. Because we don't know who you are, tell us your friend code or nickname so we can find your entry.</p>
+
+<h2>Children</h2>
+<p>MainFrame isn't made for children under 13, and we don't knowingly collect data from them. Nicknames must not be real names (see the rules below). If you think a child has put personal information on the leaderboard, contact us and we'll remove it.</p>
+
+<h2 id="rules">Player rules</h2>
+<p>By choosing a nickname for the leaderboard, you agree to these rules:</p>
+<ol>
+<li>No rude, sexual, hateful, threatening or bullying names.</li>
+<li>No real names (yours or anyone else's), no contact details, no links.</li>
+<li>Don't pretend to be someone else, including other players, real people, companies or us.</li>
+<li>Don't cheat: edited saves and impossible scores are kept off the boards automatically.</li>
+</ol>
+<p>Tap any name on a board to <b>hide</b> it (just for you) or <b>report</b> it. A name reported by three different players is hidden for everyone until we check it. We may remove names or scores that break these rules, without notice. You can undo hiding in Settings → Privacy.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, we'll update this page and the date at the top. Big changes will also be mentioned in the game.</p>
+
+<h2>Contact</h2>
+<p><b>[contact email not set yet]</b></p>
+
+<footer>MainFrame · <a href="./">Home</a> · <a href="delete-data.html">Delete your data</a></footer>
+</div></body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MainFrame: delete your data</title>
+<meta name="description" content="How to delete your MainFrame online data.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="play/favicon.png">
+<style>
+:root{--bg:#000;--panel:#04110a;--fg:#39ff6a;--dim:#1f9e45;--faint:#0f4d22;--ink:#d9ffe4;--mono:'Cascadia Mono',Consolas,'Courier New',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+a{color:var(--fg)}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+header a{font-family:var(--mono);color:var(--fg);text-decoration:none;font-weight:700}
+h1{font-family:var(--mono);color:var(--fg);font-size:clamp(30px,6vw,44px);line-height:1.1;margin:28px 0 6px}
+h2{font-family:var(--mono);color:var(--fg);font-size:22px;margin:38px 0 8px;scroll-margin-top:16px}
+h3{font-size:17px;color:#fff;margin:20px 0 4px}
+.meta{color:var(--dim);font-family:var(--mono);font-size:14px;margin:0 0 24px}
+.box{background:var(--panel);border:1px solid var(--faint);border-radius:12px;padding:16px 20px;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--faint)}
+th{color:var(--fg);font-family:var(--mono);font-weight:700}
+b{color:#fff}
+li{margin-bottom:6px}
+footer{border-top:1px solid var(--faint);margin-top:40px;padding-top:16px;font-size:14px;color:var(--dim);font-family:var(--mono)}
+input{width:100%;max-width:360px;font:700 18px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:#000;color:var(--fg);border:2px solid var(--faint);border-radius:8px;padding:10px 12px}
+input:focus{outline:none;border-color:var(--fg)}
+button{margin-top:12px;min-height:46px;padding:0 20px;border-radius:8px;font:700 16px var(--mono);border:2px solid #ff3b3b;background:transparent;color:#ff5b6e;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button.armed{background:#ff3b3b;color:#000}
+#msg{font-family:var(--mono);font-size:15px;min-height:1.5em;margin:12px 0 0}
+</style>
+</head>
+<body><div class="wrap">
+<header><a href="./">&lt; MainFrame</a></header>
+<h1>Delete your data</h1>
+<p class="meta">MainFrame (Android and iPhone apps, and the web version)</p>
+
+<p>Your game save lives only on your device. Online, MainFrame only stores something if you joined the leaderboard, made a cloud backup or shared Daily Cipher results. That data is linked to a random player ID with no email or name behind it. Here's how to delete it.</p>
+
+<h2>In the game (quickest)</h2>
+<ol>
+<li>Open MainFrame and tap <b>⚙ Settings</b> (top right).</li>
+<li>Scroll to <b>PRIVACY</b> and tap <b>Delete my online data</b>.</li>
+<li>Tap <b>DELETE</b>. It's gone straight away.</li>
+</ol>
+
+<h2>Without the app: use your backup code</h2>
+<p>If you made a cloud backup, its 16-character code proves the data is yours. Enter it here to delete everything linked to it.</p>
+<div class="box">
+<label for="code"><b>Backup code</b></label><br>
+<input id="code" autocomplete="off" spellcheck="false" maxlength="24" placeholder="XXXX-XXXX-XXXX-XXXX">
+<br><button id="go" type="button">DELETE MY DATA</button>
+<p id="msg" role="status"></p>
+</div>
+
+<h2>No app and no backup code?</h2>
+<p>Contact us and include your nickname or friend code: <b>[contact email not set yet]</b> We'll delete the matching entry within 30 days.</p>
+
+<h2>What gets deleted</h2>
+<ul>
+<li>Your leaderboard nickname, score, burns and friend code</li>
+<li>Your Daily Contract and Daily Cipher results</li>
+<li>Your cloud backup (its code stops working)</li>
+<li>Name reports you made, and reports about you</li>
+<li>Your anonymous player ID</li>
+</ul>
+<h2>What is kept</h2>
+<ul>
+<li><b>Crash reports</b> are kept for up to 90 days, then deleted automatically. They never contained your player ID or name, so they can't be linked to you.</li>
+<li><b>Your game save on your device</b> isn't touched. To remove it, reset the slot in Settings or uninstall the app.</li>
+</ul>
+<p>More detail is in the <a href="privacy.html">privacy policy</a>.</p>
+
+<footer>MainFrame · <a href="./">Home</a> · <a href="privacy.html">Privacy policy</a></footer>
+</div>
+<script>
+(function () {
+  var URL = 'https://ixdkyrryryrzzdyjkeqf.supabase.co', KEY = 'sb_publishable_aJEY0U6ZF1kfmkjfRlwxMg_MG5b6CY-';
+  var input = document.getElementById('code'), btn = document.getElementById('go'), msg = document.getElementById('msg');
+  var armed = 0;
+  function clean(v) { return v.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g, ''); }
+  function say(t) { msg.textContent = t; }
+  btn.addEventListener('click', function () {
+    var code = clean(input.value);
+    if (code.length !== 16) { say('Backup codes are 16 letters and numbers (dashes optional).'); return; }
+    if (Date.now() > armed) { armed = Date.now() + 5000; btn.classList.add('armed'); btn.textContent = 'TAP AGAIN TO DELETE FOR GOOD'; say('This can’t be undone.'); return; }
+    armed = 0; btn.classList.remove('armed'); btn.textContent = 'DELETE MY DATA'; btn.disabled = true; say('Deleting…');
+    fetch(URL + '/rest/v1/rpc/mf_delete_by_code', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_code: code }) })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (done) { say(done === true ? 'Done. Everything linked to that code has been deleted.' : 'No backup has that code. Check it, or use one of the other ways on this page.'); if (done === true) input.value = ''; })
+      .catch(function () { say('Couldn’t reach the server. Check your internet and try again.'); })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
